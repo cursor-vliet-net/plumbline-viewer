@@ -476,15 +476,15 @@
       }
       var staleNote = r.stale ? 'Note: source changed since ' + fmtDate(r.at) + '; check the current text before applying.' : null;
       if (r.type === 'CHANGED') {
-        L.push('### ' + r.ref + ' — CHANGED', 'Before: ' + q(r.before), 'After: ' + q(r.after));
+        L.push('### ' + r.ref + ': CHANGED', 'Before: ' + q(r.before), 'After: ' + q(r.after));
         if (staleNote) L.push(staleNote);
         L.push('');
       } else if (r.type === 'REMOVED') {
-        L.push('### ' + r.ref + ' — REMOVED', 'Before: ' + q(r.before));
+        L.push('### ' + r.ref + ': REMOVED', 'Before: ' + q(r.before));
         if (staleNote) L.push(staleNote);
         L.push('');
       } else {
-        L.push('- ' + r.ref + ' — COMMENT: ' + r.text.replace(/\n/g, '\n  '), '  > «' + r.quote + '»');
+        L.push('- ' + r.ref + ': COMMENT: ' + r.text.replace(/\n/g, '\n  '), '  > «' + r.quote + '»');
         if (staleNote) L.push('  ' + staleNote);
         L.push('');
       }
